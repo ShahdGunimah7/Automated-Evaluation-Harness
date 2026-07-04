@@ -39,20 +39,6 @@ def _result_label(row):
     return "NA"
 
 
-def _detail_table(rows, id_key):
-    output = ["| ID | Gold | Prediction | Result |", "|---|---|---|---|"]
-
-    for row in rows:
-        output.append(
-            f"| {_short(row.get(id_key, ''))} | "
-            f"{_short(row.get('gold', ''))} | "
-            f"{_short(row.get('prediction', ''))} | "
-            f"{_result_label(row)} |"
-        )
-
-    return "\n".join(output)
-
-
 def _sample_failures(rows, id_key):
     failures = [
         row for row in rows
@@ -85,8 +71,82 @@ def assemble_report(ner_result, kg_result, rag_result, metrics_signals) -> str:
 | Metric | Value |
 |---|---:|
 | NER F1 | {_fmt_number(ner_f1)} |
-| NL→Cypher EM | {_fmt_number(kg_em)} |
+| NL->Cypher EM | {_fmt_number(kg_em)} |
 | RAG grounding rate | {_fmt_number(rag_grounding_rate)} |
+
+## Per-Endpoint Detail
+
+/extract
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+"""
+
+    for row in ner_rows:
+        report += (
+            f"| {_short(row.get('document_id', ''))} | "
+            f"{_short(row.get('gold', ''))} | "
+            f"{_short(row.get('prediction', ''))} | "
+            f"{_result_label(row)} |\n"
+        )
+
+    report += f"""
+
+Precision: {_fmt_number(ner_precision)}  
+Recall: {_fmt_number(ner_recall)}  
+F1: {_fmt_number(ner_f1)}
+
+Sample failures for extract
+
+{_sample_failures(ner_rows, "document_id")}
+
+KG endpoint
+
+/kg/query
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+"""
+
+    for row in kg_rows:
+        report += (
+            f"| {_short(row.get('question_id', ''))} | "
+            f"{_short(row.get('gold', ''))} | "
+            f"{_short(row.get('prediction', ''))} | "
+            f"{_result_label(row)} |\n"
+        )
+
+    report += f"""
+
+Exact-match accuracy: {_fmt_number(kg_em)}
+
+Sample failures for kg query
+
+{_sample_failures(kg_rows, "question_id")}
+
+RAG endpoint
+
+/rag/answer
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+"""
+
+    for row in rag_rows:
+        report += (
+            f"| {_short(row.get('question_id', ''))} | "
+            f"{_short(row.get('gold', ''))} | "
+            f"{_short(row.get('prediction', ''))} | "
+            f"{_result_label(row)} |\n"
+        )
+
+    report += f"""
+
+Grounding rate: {_fmt_number(rag_grounding_rate)}
+
+Sample failures for rag answer
+
+{_sample_failures(rag_rows, "question_id")}
 
 ## Methodologies
 
@@ -94,47 +154,13 @@ def assemble_report(ner_result, kg_result, rag_result, metrics_signals) -> str:
 
 {eval_ner.__doc__}
 
-### NL→Cypher
+### NL->Cypher
 
 {eval_kg.__doc__}
 
 ### RAG
 
 {eval_rag.__doc__}
-
-## Per-Endpoint Detail
-
-### /extract per-question table
-
-Precision: {_fmt_number(ner_precision)}  
-Recall: {_fmt_number(ner_recall)}  
-F1: {_fmt_number(ner_f1)}
-
-{_detail_table(ner_rows, "document_id")}
-
-#### /extract sample failures
-
-{_sample_failures(ner_rows, "document_id")}
-
-### /kg/query per-question table
-
-Exact-match accuracy: {_fmt_number(kg_em)}
-
-{_detail_table(kg_rows, "question_id")}
-
-#### /kg/query sample failures
-
-{_sample_failures(kg_rows, "question_id")}
-
-### /rag/answer per-question table
-
-Grounding rate: {_fmt_number(rag_grounding_rate)}
-
-{_detail_table(rag_rows, "question_id")}
-
-#### /rag/answer sample failures
-
-{_sample_failures(rag_rows, "question_id")}
 
 ## Derived /metrics Signals
 

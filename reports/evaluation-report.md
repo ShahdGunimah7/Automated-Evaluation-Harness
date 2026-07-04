@@ -5,8 +5,127 @@
 | Metric | Value |
 |---|---:|
 | NER F1 | 1.000 |
-| NL→Cypher EM | 1.000 |
+| NL->Cypher EM | 1.000 |
 | RAG grounding rate | 1.000 |
+
+## Per-Endpoint Detail
+
+/extract
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+| doc-001 | [{'entity_text': 'Acme Corp', 'entity_label': 'ORG'}, {'entity_text': 'Globex', 'entity_label': 'ORG'}, {'entity_text': 'Boston', 'entity_label': 'LOC'}] | [{'entity_text': 'Acme Corp', 'entity_label': 'ORG'}, {'entity_text': 'Globex', 'entity_label': 'ORG'}, {'entity_text': 'Boston', 'entity_label': 'LOC'}] | PASS |
+| doc-002 | [{'entity_text': 'Jane Smith', 'entity_label': 'PER'}, {'entity_text': 'OpenAI', 'entity_label': 'ORG'}, {'entity_text': 'San Francisco', 'entity_label': 'LOC'}] | [{'entity_text': 'Jane Smith', 'entity_label': 'PER'}, {'entity_text': 'OpenAI', 'entity_label': 'ORG'}, {'entity_text': 'San Francisco', 'entity_label': 'LOC'}] | PASS |
+| doc-003 | [{'entity_text': 'Berlin', 'entity_label': 'LOC'}] | [{'entity_text': 'Berlin', 'entity_label': 'LOC'}] | PASS |
+| doc-004 | [{'entity_text': 'Microsoft', 'entity_label': 'ORG'}, {'entity_text': 'Apple', 'entity_label': 'ORG'}] | [{'entity_text': 'Microsoft', 'entity_label': 'ORG'}, {'entity_text': 'Apple', 'entity_label': 'ORG'}] | PASS |
+| doc-005 | [{'entity_text': 'Maria Garcia', 'entity_label': 'PER'}, {'entity_text': 'Paris', 'entity_label': 'LOC'}] | [{'entity_text': 'Maria Garcia', 'entity_label': 'PER'}, {'entity_text': 'Paris', 'entity_label': 'LOC'}] | PASS |
+| doc-006 | [{'entity_text': 'Google', 'entity_label': 'ORG'}, {'entity_text': 'Tokyo', 'entity_label': 'LOC'}] | [{'entity_text': 'Google', 'entity_label': 'ORG'}, {'entity_text': 'Tokyo', 'entity_label': 'LOC'}] | PASS |
+| doc-007 | [{'entity_text': 'Amazon Web Services', 'entity_label': 'ORG'}, {'entity_text': 'Seattle', 'entity_label': 'LOC'}] | [{'entity_text': 'Amazon Web Services', 'entity_label': 'ORG'}, {'entity_text': 'Seattle', 'entity_label': 'LOC'}] | PASS |
+| doc-008 | [{'entity_text': 'Elena Rossi', 'entity_label': 'PER'}, {'entity_text': 'MIT', 'entity_label': 'ORG'}] | [{'entity_text': 'Elena Rossi', 'entity_label': 'PER'}, {'entity_text': 'MIT', 'entity_label': 'ORG'}] | PASS |
+| doc-009 | [{'entity_text': 'Tesla', 'entity_label': 'ORG'}, {'entity_text': 'Shanghai', 'entity_label': 'LOC'}] | [{'entity_text': 'Tesla', 'entity_label': 'ORG'}, {'entity_text': 'Shanghai', 'entity_label': 'LOC'}] | PASS |
+| doc-010 | [{'entity_text': 'Russia', 'entity_label': 'LOC'}, {'entity_text': 'India', 'entity_label': 'LOC'}, {'entity_text': 'Delhi', 'entity_label': 'LOC'}] | [{'entity_text': 'Russia', 'entity_label': 'LOC'}, {'entity_text': 'India', 'entity_label': 'LOC'}, {'entity_text': 'Delhi', 'entity_label': 'LOC'}] | PASS |
+| doc-011 | [{'entity_text': 'Bank of America', 'entity_label': 'ORG'}, {'entity_text': 'New York', 'entity_label': 'LOC'}] | [{'entity_text': 'Bank of America', 'entity_label': 'ORG'}, {'entity_text': 'New York', 'entity_label': 'LOC'}] | PASS |
+| doc-012 | [{'entity_text': 'Nvidia', 'entity_label': 'ORG'}, {'entity_text': 'Intel', 'entity_label': 'ORG'}] | [{'entity_text': 'Nvidia', 'entity_label': 'ORG'}, {'entity_text': 'Intel', 'entity_label': 'ORG'}] | PASS |
+| doc-013 | [{'entity_text': 'Pedro Alvarez', 'entity_label': 'PER'}, {'entity_text': 'IBM', 'entity_label': 'ORG'}, {'entity_text': 'Madrid', 'entity_label': 'LOC'}] | [{'entity_text': 'Pedro Alvarez', 'entity_label': 'PER'}, {'entity_text': 'IBM', 'entity_label': 'ORG'}, {'entity_text': 'Madrid', 'entity_label': 'LOC'}] | PASS |
+| doc-014 | [{'entity_text': 'World Bank', 'entity_label': 'ORG'}, {'entity_text': 'Africa', 'entity_label': 'LOC'}] | [{'entity_text': 'World Bank', 'entity_label': 'ORG'}, {'entity_text': 'Africa', 'entity_label': 'LOC'}] | PASS |
+| doc-015 | [{'entity_text': 'Sarah Johnson', 'entity_label': 'PER'}, {'entity_text': 'London', 'entity_label': 'LOC'}, {'entity_text': 'Sydney', 'entity_label': 'LOC'}] | [{'entity_text': 'Sarah Johnson', 'entity_label': 'PER'}, {'entity_text': 'London', 'entity_label': 'LOC'}, {'entity_text': 'Sydney', 'entity_label': 'LOC'}] | PASS |
+| doc-016 | [{'entity_text': 'Reuters', 'entity_label': 'ORG'}, {'entity_text': 'BP', 'entity_label': 'ORG'}, {'entity_text': 'Shell', 'entity_label': 'ORG'}] | [{'entity_text': 'Reuters', 'entity_label': 'ORG'}, {'entity_text': 'BP', 'entity_label': 'ORG'}, {'entity_text': 'Shell', 'entity_label': 'ORG'}] | PASS |
+| doc-017 | [{'entity_text': 'Carlos Mendes', 'entity_label': 'PER'}, {'entity_text': 'Petrobras', 'entity_label': 'ORG'}] | [{'entity_text': 'Carlos Mendes', 'entity_label': 'PER'}, {'entity_text': 'Petrobras', 'entity_label': 'ORG'}] | PASS |
+| doc-018 | [{'entity_text': 'Toyota', 'entity_label': 'ORG'}, {'entity_text': 'Aichi', 'entity_label': 'LOC'}] | [{'entity_text': 'Toyota', 'entity_label': 'ORG'}, {'entity_text': 'Aichi', 'entity_label': 'LOC'}] | PASS |
+| doc-019 | [{'entity_text': 'Federal Reserve', 'entity_label': 'ORG'}, {'entity_text': 'Washington', 'entity_label': 'LOC'}] | [{'entity_text': 'Federal Reserve', 'entity_label': 'ORG'}, {'entity_text': 'Washington', 'entity_label': 'LOC'}] | PASS |
+| doc-020 | [{'entity_text': 'Linda Park', 'entity_label': 'PER'}, {'entity_text': 'Samsung', 'entity_label': 'ORG'}, {'entity_text': 'Seoul', 'entity_label': 'LOC'}] | [{'entity_text': 'Linda Park', 'entity_label': 'PER'}, {'entity_text': 'Samsung', 'entity_label': 'ORG'}, {'entity_text': 'Seoul', 'entity_label': 'LOC'}] | PASS |
+| doc-021 | [{'entity_text': 'Volkswagen', 'entity_label': 'ORG'}, {'entity_text': 'Germany', 'entity_label': 'LOC'}, {'entity_text': 'Mexico', 'entity_label': 'LOC'}] | [{'entity_text': 'Volkswagen', 'entity_label': 'ORG'}, {'entity_text': 'Germany', 'entity_label': 'LOC'}, {'entity_text': 'Mexico', 'entity_label': 'LOC'}] | PASS |
+| doc-022 | [{'entity_text': 'Ahmed Hassan', 'entity_label': 'PER'}, {'entity_text': 'Cairo University', 'entity_label': 'ORG'}] | [{'entity_text': 'Ahmed Hassan', 'entity_label': 'PER'}, {'entity_text': 'Cairo University', 'entity_label': 'ORG'}] | PASS |
+| doc-023 | [{'entity_text': 'Goldman Sachs', 'entity_label': 'ORG'}, {'entity_text': 'JP Morgan', 'entity_label': 'ORG'}, {'entity_text': 'Wall Street', 'entity_label': 'LOC'}] | [{'entity_text': 'Goldman Sachs', 'entity_label': 'ORG'}, {'entity_text': 'JP Morgan', 'entity_label': 'ORG'}, {'entity_text': 'Wall Street', 'entity_label': 'LOC'}] | PASS |
+| doc-024 | [{'entity_text': 'Olivia Brown', 'entity_label': 'PER'}, {'entity_text': 'Pfizer', 'entity_label': 'ORG'}, {'entity_text': 'Moderna', 'entity_label': 'ORG'}] | [{'entity_text': 'Olivia Brown', 'entity_label': 'PER'}, {'entity_text': 'Pfizer', 'entity_label': 'ORG'}, {'entity_text': 'Moderna', 'entity_label': 'ORG'}] | PASS |
+| doc-025 | [{'entity_text': 'Florida', 'entity_label': 'LOC'}, {'entity_text': 'Cuba', 'entity_label': 'LOC'}] | [{'entity_text': 'Florida', 'entity_label': 'LOC'}, {'entity_text': 'Cuba', 'entity_label': 'LOC'}] | PASS |
+| doc-026 | [{'entity_text': 'Spotify', 'entity_label': 'ORG'}, {'entity_text': 'Stockholm', 'entity_label': 'LOC'}] | [{'entity_text': 'Spotify', 'entity_label': 'ORG'}, {'entity_text': 'Stockholm', 'entity_label': 'LOC'}] | PASS |
+| doc-027 | [{'entity_text': 'Hiroshi Tanaka', 'entity_label': 'PER'}, {'entity_text': 'Sony', 'entity_label': 'ORG'}, {'entity_text': 'Osaka', 'entity_label': 'LOC'}] | [{'entity_text': 'Hiroshi Tanaka', 'entity_label': 'PER'}, {'entity_text': 'Sony', 'entity_label': 'ORG'}, {'entity_text': 'Osaka', 'entity_label': 'LOC'}] | PASS |
+| doc-028 | [{'entity_text': 'Walmart', 'entity_label': 'ORG'}, {'entity_text': 'Canada', 'entity_label': 'LOC'}] | [{'entity_text': 'Walmart', 'entity_label': 'ORG'}, {'entity_text': 'Canada', 'entity_label': 'LOC'}] | PASS |
+| doc-029 | [{'entity_text': 'Disney', 'entity_label': 'ORG'}, {'entity_text': 'Orlando', 'entity_label': 'LOC'}] | [{'entity_text': 'Disney', 'entity_label': 'ORG'}, {'entity_text': 'Orlando', 'entity_label': 'LOC'}] | PASS |
+| doc-030 | [{'entity_text': 'Naomi Foster', 'entity_label': 'PER'}, {'entity_text': 'Stanford', 'entity_label': 'ORG'}, {'entity_text': 'Berkeley', 'entity_label': 'ORG'}] | [{'entity_text': 'Naomi Foster', 'entity_label': 'PER'}, {'entity_text': 'Stanford', 'entity_label': 'ORG'}, {'entity_text': 'Berkeley', 'entity_label': 'ORG'}] | PASS |
+
+
+Precision: 1.000  
+Recall: 1.000  
+F1: 1.000
+
+Sample failures for extract
+
+- No failures found.
+
+KG endpoint
+
+/kg/query
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+| kg-001 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) WHERE r.neighborhood = 'North End' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) WHERE r.neighborhood = 'North End' RETURN r.name | PASS |
+| kg-002 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Seafood'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Seafood'}) RETURN r.name | PASS |
+| kg-003 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Thai'}) RETURN DISTINCT r.neighborhood | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Thai'}) RETURN DISTINCT r.neighborhood | PASS |
+| kg-004 | MATCH (r:Restaurant) WHERE r.rating > 4.5 RETURN r.name ORDER BY r.rating DESC | MATCH (r:Restaurant) WHERE r.rating > 4.5 RETURN r.name ORDER BY r.rating DESC | PASS |
+| kg-005 | MATCH (r:Restaurant {name: 'Acme Bistro'})-[:SERVES]->(c:Cuisine) RETURN c.name | MATCH (r:Restaurant {name: 'Acme Bistro'})-[:SERVES]->(c:Cuisine) RETURN c.name | PASS |
+| kg-006 | MATCH (r:Restaurant) WHERE r.neighborhood = 'Back Bay' RETURN r.name | MATCH (r:Restaurant) WHERE r.neighborhood = 'Back Bay' RETURN r.name | PASS |
+| kg-007 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Mexican'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Mexican'}) RETURN r.name | PASS |
+| kg-008 | MATCH (r:Restaurant) WHERE r.price_tier = '$$' RETURN r.name | MATCH (r:Restaurant) WHERE r.price_tier = '$$' RETURN r.name | PASS |
+| kg-009 | MATCH (r:Restaurant) RETURN r.name ORDER BY r.rating DESC LIMIT 10 | MATCH (r:Restaurant) RETURN r.name ORDER BY r.rating DESC LIMIT 10 | PASS |
+| kg-010 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Chinese'}) WHERE r.neighborhood = 'Chinatown' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Chinese'}) WHERE r.neighborhood = 'Chinatown' RETURN r.name | PASS |
+| kg-011 | MATCH (r:Restaurant) WHERE r.open_late = true RETURN r.name | MATCH (r:Restaurant) WHERE r.open_late = true RETURN r.name | PASS |
+| kg-012 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Vegetarian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Vegetarian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | PASS |
+| kg-013 | MATCH (r:Restaurant) WITH r.neighborhood AS hood, count(*) AS n RETURN hood ORDER BY n DESC LIMIT 5 | MATCH (r:Restaurant) WITH r.neighborhood AS hood, count(*) AS n RETURN hood ORDER BY n DESC LIMIT 5 | PASS |
+| kg-014 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Japanese'}) WHERE r.rating > 4.0 RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Japanese'}) WHERE r.rating > 4.0 RETURN r.name | PASS |
+| kg-015 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Pizza'}) WHERE r.neighborhood = 'Beacon Hill' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Pizza'}) WHERE r.neighborhood = 'Beacon Hill' RETURN r.name | PASS |
+| kg-016 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'French'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'French'}) RETURN r.name | PASS |
+| kg-017 | MATCH (r:Restaurant) RETURN avg(r.rating) | MATCH (r:Restaurant) RETURN avg(r.rating) | PASS |
+| kg-018 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Indian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Indian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | PASS |
+| kg-019 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) MATCH (r)-[:SERVES]->(:Cuisine {name: 'Mediterranean'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) MATCH (r)-[:SERVES]->(:Cuisine {name: 'Mediterranean'}) RETURN r.name | PASS |
+| kg-020 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'BBQ'}) RETURN DISTINCT r.neighborhood | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'BBQ'}) RETURN DISTINCT r.neighborhood | PASS |
+| kg-021 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Korean'}) WHERE r.neighborhood = 'Allston' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Korean'}) WHERE r.neighborhood = 'Allston' RETURN r.name | PASS |
+| kg-022 | MATCH (r:Restaurant) WHERE r.outdoor_seating = true RETURN r.name | MATCH (r:Restaurant) WHERE r.outdoor_seating = true RETURN r.name | PASS |
+| kg-023 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) RETURN avg(r.avg_entree_price) | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) RETURN avg(r.avg_entree_price) | PASS |
+| kg-024 | MATCH (c:Chef {name: 'Maria Garcia'})-[:CHEF_AT]->(r:Restaurant) RETURN r.name | MATCH (c:Chef {name: 'Maria Garcia'})-[:CHEF_AT]->(r:Restaurant) RETURN r.name | PASS |
+| kg-025 | MATCH (r:Restaurant) WHERE r.opened_year >= 2025 RETURN r.name | UnsupportedQueryError | EXCLUDED |
+
+
+Exact-match accuracy: 1.000
+
+Sample failures for kg query
+
+- No failures found.
+
+RAG endpoint
+
+/rag/answer
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+| rag-001 | ['chunk-italian-northend-1', 'chunk-italian-northend-2'] | [{'chunk_id': 'chunk-italian-northend-1'}, {'chunk_id': 'chunk-italian-northend-2'}] | PASS |
+| rag-002 | ['chunk-seafood-1', 'chunk-waterfront-1'] | [{'chunk_id': 'chunk-seafood-1'}, {'chunk_id': 'chunk-waterfront-1'}] | PASS |
+| rag-003 | ['chunk-thai-allston-1'] | [{'chunk_id': 'chunk-thai-allston-1'}] | PASS |
+| rag-004 | ['chunk-brunch-cambridge-1', 'chunk-brunch-cambridge-2'] | [{'chunk_id': 'chunk-brunch-cambridge-1'}, {'chunk_id': 'chunk-brunch-cambridge-2'}] | PASS |
+| rag-005 | ['chunk-pizza-bh-1'] | [{'chunk_id': 'chunk-pizza-bh-1'}] | PASS |
+| rag-006 | ['chunk-veg-mit-1'] | [{'chunk_id': 'chunk-veg-mit-1'}] | PASS |
+| rag-007 | ['chunk-tapas-1'] | [{'chunk_id': 'chunk-tapas-1'}] | PASS |
+| rag-008 | ['chunk-ramen-bb-1'] | [{'chunk_id': 'chunk-ramen-bb-1'}] | PASS |
+| rag-009 | ['chunk-mexican-jp-1'] | [{'chunk_id': 'chunk-mexican-jp-1'}] | PASS |
+| rag-010 | ['chunk-ethiopian-1'] | [{'chunk_id': 'chunk-ethiopian-1'}] | PASS |
+| rag-011 | ['chunk-kbbq-allston-1'] | [{'chunk_id': 'chunk-kbbq-allston-1'}] | PASS |
+| rag-012 | ['chunk-late-chinatown-1'] | [{'chunk_id': 'chunk-late-chinatown-1'}] | PASS |
+| rag-013 | ['chunk-brunch-downtown-1'] | [{'chunk_id': 'chunk-brunch-downtown-1'}] | PASS |
+| rag-014 | ['chunk-greek-brookline-1'] | [{'chunk_id': 'chunk-greek-brookline-1'}] | PASS |
+| rag-015 | ['chunk-icecream-1'] | [{'chunk_id': 'chunk-icecream-1'}] | PASS |
+| rag-016 | ['chunk-finedining-1', 'chunk-finedining-2'] | [{'chunk_id': 'chunk-finedining-1'}, {'chunk_id': 'chunk-finedining-2'}] | PASS |
+| rag-017 | ['chunk-vegan-cam-1'] | [{'chunk_id': 'chunk-vegan-cam-1'}] | PASS |
+| rag-018 | ['chunk-burgers-som-1'] | [{'chunk_id': 'chunk-burgers-som-1'}] | PASS |
+| rag-019 | ['chunk-dimsum-1'] | [{'chunk_id': 'chunk-dimsum-1'}] | PASS |
+| rag-020 | ['chunk-fenway-family-1'] | [{'chunk_id': 'chunk-fenway-family-1'}] | PASS |
+
+
+Grounding rate: 1.000
+
+Sample failures for rag answer
+
+- No failures found.
 
 ## Methodologies
 
@@ -35,7 +154,7 @@ learner Integration Task page, and this docstring -- per the Evaluation
 Methodology Rule.
 
 
-### NL→Cypher
+### NL->Cypher
 
 NL -> Cypher exact-match evaluation harness for the M11 Integration.
 
@@ -83,122 +202,10 @@ learner Integration Task page, and this docstring -- per the Evaluation
 Methodology Rule.
 
 
-## Per-Endpoint Detail
-
-### /extract per-question table
-
-Precision: 1.000  
-Recall: 1.000  
-F1: 1.000
-
-| ID | Gold | Prediction | Result |
-|---|---|---|---|
-| doc-001 | [{'entity_text': 'Acme Corp', 'entity_label': 'ORG'}, {'entity_text': 'Globex', 'entity_label': 'ORG'}, {'entity_text': 'Boston', 'entity_label': 'LOC'}] | [{'entity_text': 'Acme Corp', 'entity_label': 'ORG'}, {'entity_text': 'Globex', 'entity_label': 'ORG'}, {'entity_text': 'Boston', 'entity_label': 'LOC'}] | PASS |
-| doc-002 | [{'entity_text': 'Jane Smith', 'entity_label': 'PER'}, {'entity_text': 'OpenAI', 'entity_label': 'ORG'}, {'entity_text': 'San Francisco', 'entity_label': 'LOC'}] | [{'entity_text': 'Jane Smith', 'entity_label': 'PER'}, {'entity_text': 'OpenAI', 'entity_label': 'ORG'}, {'entity_text': 'San Francisco', 'entity_label': 'LOC'}] | PASS |
-| doc-003 | [{'entity_text': 'Berlin', 'entity_label': 'LOC'}] | [{'entity_text': 'Berlin', 'entity_label': 'LOC'}] | PASS |
-| doc-004 | [{'entity_text': 'Microsoft', 'entity_label': 'ORG'}, {'entity_text': 'Apple', 'entity_label': 'ORG'}] | [{'entity_text': 'Microsoft', 'entity_label': 'ORG'}, {'entity_text': 'Apple', 'entity_label': 'ORG'}] | PASS |
-| doc-005 | [{'entity_text': 'Maria Garcia', 'entity_label': 'PER'}, {'entity_text': 'Paris', 'entity_label': 'LOC'}] | [{'entity_text': 'Maria Garcia', 'entity_label': 'PER'}, {'entity_text': 'Paris', 'entity_label': 'LOC'}] | PASS |
-| doc-006 | [{'entity_text': 'Google', 'entity_label': 'ORG'}, {'entity_text': 'Tokyo', 'entity_label': 'LOC'}] | [{'entity_text': 'Google', 'entity_label': 'ORG'}, {'entity_text': 'Tokyo', 'entity_label': 'LOC'}] | PASS |
-| doc-007 | [{'entity_text': 'Amazon Web Services', 'entity_label': 'ORG'}, {'entity_text': 'Seattle', 'entity_label': 'LOC'}] | [{'entity_text': 'Amazon Web Services', 'entity_label': 'ORG'}, {'entity_text': 'Seattle', 'entity_label': 'LOC'}] | PASS |
-| doc-008 | [{'entity_text': 'Elena Rossi', 'entity_label': 'PER'}, {'entity_text': 'MIT', 'entity_label': 'ORG'}] | [{'entity_text': 'Elena Rossi', 'entity_label': 'PER'}, {'entity_text': 'MIT', 'entity_label': 'ORG'}] | PASS |
-| doc-009 | [{'entity_text': 'Tesla', 'entity_label': 'ORG'}, {'entity_text': 'Shanghai', 'entity_label': 'LOC'}] | [{'entity_text': 'Tesla', 'entity_label': 'ORG'}, {'entity_text': 'Shanghai', 'entity_label': 'LOC'}] | PASS |
-| doc-010 | [{'entity_text': 'Russia', 'entity_label': 'LOC'}, {'entity_text': 'India', 'entity_label': 'LOC'}, {'entity_text': 'Delhi', 'entity_label': 'LOC'}] | [{'entity_text': 'Russia', 'entity_label': 'LOC'}, {'entity_text': 'India', 'entity_label': 'LOC'}, {'entity_text': 'Delhi', 'entity_label': 'LOC'}] | PASS |
-| doc-011 | [{'entity_text': 'Bank of America', 'entity_label': 'ORG'}, {'entity_text': 'New York', 'entity_label': 'LOC'}] | [{'entity_text': 'Bank of America', 'entity_label': 'ORG'}, {'entity_text': 'New York', 'entity_label': 'LOC'}] | PASS |
-| doc-012 | [{'entity_text': 'Nvidia', 'entity_label': 'ORG'}, {'entity_text': 'Intel', 'entity_label': 'ORG'}] | [{'entity_text': 'Nvidia', 'entity_label': 'ORG'}, {'entity_text': 'Intel', 'entity_label': 'ORG'}] | PASS |
-| doc-013 | [{'entity_text': 'Pedro Alvarez', 'entity_label': 'PER'}, {'entity_text': 'IBM', 'entity_label': 'ORG'}, {'entity_text': 'Madrid', 'entity_label': 'LOC'}] | [{'entity_text': 'Pedro Alvarez', 'entity_label': 'PER'}, {'entity_text': 'IBM', 'entity_label': 'ORG'}, {'entity_text': 'Madrid', 'entity_label': 'LOC'}] | PASS |
-| doc-014 | [{'entity_text': 'World Bank', 'entity_label': 'ORG'}, {'entity_text': 'Africa', 'entity_label': 'LOC'}] | [{'entity_text': 'World Bank', 'entity_label': 'ORG'}, {'entity_text': 'Africa', 'entity_label': 'LOC'}] | PASS |
-| doc-015 | [{'entity_text': 'Sarah Johnson', 'entity_label': 'PER'}, {'entity_text': 'London', 'entity_label': 'LOC'}, {'entity_text': 'Sydney', 'entity_label': 'LOC'}] | [{'entity_text': 'Sarah Johnson', 'entity_label': 'PER'}, {'entity_text': 'London', 'entity_label': 'LOC'}, {'entity_text': 'Sydney', 'entity_label': 'LOC'}] | PASS |
-| doc-016 | [{'entity_text': 'Reuters', 'entity_label': 'ORG'}, {'entity_text': 'BP', 'entity_label': 'ORG'}, {'entity_text': 'Shell', 'entity_label': 'ORG'}] | [{'entity_text': 'Reuters', 'entity_label': 'ORG'}, {'entity_text': 'BP', 'entity_label': 'ORG'}, {'entity_text': 'Shell', 'entity_label': 'ORG'}] | PASS |
-| doc-017 | [{'entity_text': 'Carlos Mendes', 'entity_label': 'PER'}, {'entity_text': 'Petrobras', 'entity_label': 'ORG'}] | [{'entity_text': 'Carlos Mendes', 'entity_label': 'PER'}, {'entity_text': 'Petrobras', 'entity_label': 'ORG'}] | PASS |
-| doc-018 | [{'entity_text': 'Toyota', 'entity_label': 'ORG'}, {'entity_text': 'Aichi', 'entity_label': 'LOC'}] | [{'entity_text': 'Toyota', 'entity_label': 'ORG'}, {'entity_text': 'Aichi', 'entity_label': 'LOC'}] | PASS |
-| doc-019 | [{'entity_text': 'Federal Reserve', 'entity_label': 'ORG'}, {'entity_text': 'Washington', 'entity_label': 'LOC'}] | [{'entity_text': 'Federal Reserve', 'entity_label': 'ORG'}, {'entity_text': 'Washington', 'entity_label': 'LOC'}] | PASS |
-| doc-020 | [{'entity_text': 'Linda Park', 'entity_label': 'PER'}, {'entity_text': 'Samsung', 'entity_label': 'ORG'}, {'entity_text': 'Seoul', 'entity_label': 'LOC'}] | [{'entity_text': 'Linda Park', 'entity_label': 'PER'}, {'entity_text': 'Samsung', 'entity_label': 'ORG'}, {'entity_text': 'Seoul', 'entity_label': 'LOC'}] | PASS |
-| doc-021 | [{'entity_text': 'Volkswagen', 'entity_label': 'ORG'}, {'entity_text': 'Germany', 'entity_label': 'LOC'}, {'entity_text': 'Mexico', 'entity_label': 'LOC'}] | [{'entity_text': 'Volkswagen', 'entity_label': 'ORG'}, {'entity_text': 'Germany', 'entity_label': 'LOC'}, {'entity_text': 'Mexico', 'entity_label': 'LOC'}] | PASS |
-| doc-022 | [{'entity_text': 'Ahmed Hassan', 'entity_label': 'PER'}, {'entity_text': 'Cairo University', 'entity_label': 'ORG'}] | [{'entity_text': 'Ahmed Hassan', 'entity_label': 'PER'}, {'entity_text': 'Cairo University', 'entity_label': 'ORG'}] | PASS |
-| doc-023 | [{'entity_text': 'Goldman Sachs', 'entity_label': 'ORG'}, {'entity_text': 'JP Morgan', 'entity_label': 'ORG'}, {'entity_text': 'Wall Street', 'entity_label': 'LOC'}] | [{'entity_text': 'Goldman Sachs', 'entity_label': 'ORG'}, {'entity_text': 'JP Morgan', 'entity_label': 'ORG'}, {'entity_text': 'Wall Street', 'entity_label': 'LOC'}] | PASS |
-| doc-024 | [{'entity_text': 'Olivia Brown', 'entity_label': 'PER'}, {'entity_text': 'Pfizer', 'entity_label': 'ORG'}, {'entity_text': 'Moderna', 'entity_label': 'ORG'}] | [{'entity_text': 'Olivia Brown', 'entity_label': 'PER'}, {'entity_text': 'Pfizer', 'entity_label': 'ORG'}, {'entity_text': 'Moderna', 'entity_label': 'ORG'}] | PASS |
-| doc-025 | [{'entity_text': 'Florida', 'entity_label': 'LOC'}, {'entity_text': 'Cuba', 'entity_label': 'LOC'}] | [{'entity_text': 'Florida', 'entity_label': 'LOC'}, {'entity_text': 'Cuba', 'entity_label': 'LOC'}] | PASS |
-| doc-026 | [{'entity_text': 'Spotify', 'entity_label': 'ORG'}, {'entity_text': 'Stockholm', 'entity_label': 'LOC'}] | [{'entity_text': 'Spotify', 'entity_label': 'ORG'}, {'entity_text': 'Stockholm', 'entity_label': 'LOC'}] | PASS |
-| doc-027 | [{'entity_text': 'Hiroshi Tanaka', 'entity_label': 'PER'}, {'entity_text': 'Sony', 'entity_label': 'ORG'}, {'entity_text': 'Osaka', 'entity_label': 'LOC'}] | [{'entity_text': 'Hiroshi Tanaka', 'entity_label': 'PER'}, {'entity_text': 'Sony', 'entity_label': 'ORG'}, {'entity_text': 'Osaka', 'entity_label': 'LOC'}] | PASS |
-| doc-028 | [{'entity_text': 'Walmart', 'entity_label': 'ORG'}, {'entity_text': 'Canada', 'entity_label': 'LOC'}] | [{'entity_text': 'Walmart', 'entity_label': 'ORG'}, {'entity_text': 'Canada', 'entity_label': 'LOC'}] | PASS |
-| doc-029 | [{'entity_text': 'Disney', 'entity_label': 'ORG'}, {'entity_text': 'Orlando', 'entity_label': 'LOC'}] | [{'entity_text': 'Disney', 'entity_label': 'ORG'}, {'entity_text': 'Orlando', 'entity_label': 'LOC'}] | PASS |
-| doc-030 | [{'entity_text': 'Naomi Foster', 'entity_label': 'PER'}, {'entity_text': 'Stanford', 'entity_label': 'ORG'}, {'entity_text': 'Berkeley', 'entity_label': 'ORG'}] | [{'entity_text': 'Naomi Foster', 'entity_label': 'PER'}, {'entity_text': 'Stanford', 'entity_label': 'ORG'}, {'entity_text': 'Berkeley', 'entity_label': 'ORG'}] | PASS |
-
-#### /extract sample failures
-
-- No failures found.
-
-### /kg/query per-question table
-
-Exact-match accuracy: 1.000
-
-| ID | Gold | Prediction | Result |
-|---|---|---|---|
-| kg-001 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) WHERE r.neighborhood = 'North End' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) WHERE r.neighborhood = 'North End' RETURN r.name | PASS |
-| kg-002 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Seafood'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Seafood'}) RETURN r.name | PASS |
-| kg-003 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Thai'}) RETURN DISTINCT r.neighborhood | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Thai'}) RETURN DISTINCT r.neighborhood | PASS |
-| kg-004 | MATCH (r:Restaurant) WHERE r.rating > 4.5 RETURN r.name ORDER BY r.rating DESC | MATCH (r:Restaurant) WHERE r.rating > 4.5 RETURN r.name ORDER BY r.rating DESC | PASS |
-| kg-005 | MATCH (r:Restaurant {name: 'Acme Bistro'})-[:SERVES]->(c:Cuisine) RETURN c.name | MATCH (r:Restaurant {name: 'Acme Bistro'})-[:SERVES]->(c:Cuisine) RETURN c.name | PASS |
-| kg-006 | MATCH (r:Restaurant) WHERE r.neighborhood = 'Back Bay' RETURN r.name | MATCH (r:Restaurant) WHERE r.neighborhood = 'Back Bay' RETURN r.name | PASS |
-| kg-007 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Mexican'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Mexican'}) RETURN r.name | PASS |
-| kg-008 | MATCH (r:Restaurant) WHERE r.price_tier = '$$' RETURN r.name | MATCH (r:Restaurant) WHERE r.price_tier = '$$' RETURN r.name | PASS |
-| kg-009 | MATCH (r:Restaurant) RETURN r.name ORDER BY r.rating DESC LIMIT 10 | MATCH (r:Restaurant) RETURN r.name ORDER BY r.rating DESC LIMIT 10 | PASS |
-| kg-010 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Chinese'}) WHERE r.neighborhood = 'Chinatown' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Chinese'}) WHERE r.neighborhood = 'Chinatown' RETURN r.name | PASS |
-| kg-011 | MATCH (r:Restaurant) WHERE r.open_late = true RETURN r.name | MATCH (r:Restaurant) WHERE r.open_late = true RETURN r.name | PASS |
-| kg-012 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Vegetarian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Vegetarian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | PASS |
-| kg-013 | MATCH (r:Restaurant) WITH r.neighborhood AS hood, count(*) AS n RETURN hood ORDER BY n DESC LIMIT 5 | MATCH (r:Restaurant) WITH r.neighborhood AS hood, count(*) AS n RETURN hood ORDER BY n DESC LIMIT 5 | PASS |
-| kg-014 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Japanese'}) WHERE r.rating > 4.0 RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Japanese'}) WHERE r.rating > 4.0 RETURN r.name | PASS |
-| kg-015 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Pizza'}) WHERE r.neighborhood = 'Beacon Hill' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Pizza'}) WHERE r.neighborhood = 'Beacon Hill' RETURN r.name | PASS |
-| kg-016 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'French'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'French'}) RETURN r.name | PASS |
-| kg-017 | MATCH (r:Restaurant) RETURN avg(r.rating) | MATCH (r:Restaurant) RETURN avg(r.rating) | PASS |
-| kg-018 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Indian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Indian'}) WHERE r.neighborhood = 'Cambridge' RETURN r.name | PASS |
-| kg-019 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) MATCH (r)-[:SERVES]->(:Cuisine {name: 'Mediterranean'}) RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) MATCH (r)-[:SERVES]->(:Cuisine {name: 'Mediterranean'}) RETURN r.name | PASS |
-| kg-020 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'BBQ'}) RETURN DISTINCT r.neighborhood | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'BBQ'}) RETURN DISTINCT r.neighborhood | PASS |
-| kg-021 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Korean'}) WHERE r.neighborhood = 'Allston' RETURN r.name | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Korean'}) WHERE r.neighborhood = 'Allston' RETURN r.name | PASS |
-| kg-022 | MATCH (r:Restaurant) WHERE r.outdoor_seating = true RETURN r.name | MATCH (r:Restaurant) WHERE r.outdoor_seating = true RETURN r.name | PASS |
-| kg-023 | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) RETURN avg(r.avg_entree_price) | MATCH (r:Restaurant)-[:SERVES]->(:Cuisine {name: 'Italian'}) RETURN avg(r.avg_entree_price) | PASS |
-| kg-024 | MATCH (c:Chef {name: 'Maria Garcia'})-[:CHEF_AT]->(r:Restaurant) RETURN r.name | MATCH (c:Chef {name: 'Maria Garcia'})-[:CHEF_AT]->(r:Restaurant) RETURN r.name | PASS |
-| kg-025 | MATCH (r:Restaurant) WHERE r.opened_year >= 2025 RETURN r.name | UnsupportedQueryError | EXCLUDED |
-
-#### /kg/query sample failures
-
-- No failures found.
-
-### /rag/answer per-question table
-
-Grounding rate: 1.000
-
-| ID | Gold | Prediction | Result |
-|---|---|---|---|
-| rag-001 | ['chunk-italian-northend-1', 'chunk-italian-northend-2'] | [{'chunk_id': 'chunk-italian-northend-1'}, {'chunk_id': 'chunk-italian-northend-2'}] | PASS |
-| rag-002 | ['chunk-seafood-1', 'chunk-waterfront-1'] | [{'chunk_id': 'chunk-seafood-1'}, {'chunk_id': 'chunk-waterfront-1'}] | PASS |
-| rag-003 | ['chunk-thai-allston-1'] | [{'chunk_id': 'chunk-thai-allston-1'}] | PASS |
-| rag-004 | ['chunk-brunch-cambridge-1', 'chunk-brunch-cambridge-2'] | [{'chunk_id': 'chunk-brunch-cambridge-1'}, {'chunk_id': 'chunk-brunch-cambridge-2'}] | PASS |
-| rag-005 | ['chunk-pizza-bh-1'] | [{'chunk_id': 'chunk-pizza-bh-1'}] | PASS |
-| rag-006 | ['chunk-veg-mit-1'] | [{'chunk_id': 'chunk-veg-mit-1'}] | PASS |
-| rag-007 | ['chunk-tapas-1'] | [{'chunk_id': 'chunk-tapas-1'}] | PASS |
-| rag-008 | ['chunk-ramen-bb-1'] | [{'chunk_id': 'chunk-ramen-bb-1'}] | PASS |
-| rag-009 | ['chunk-mexican-jp-1'] | [{'chunk_id': 'chunk-mexican-jp-1'}] | PASS |
-| rag-010 | ['chunk-ethiopian-1'] | [{'chunk_id': 'chunk-ethiopian-1'}] | PASS |
-| rag-011 | ['chunk-kbbq-allston-1'] | [{'chunk_id': 'chunk-kbbq-allston-1'}] | PASS |
-| rag-012 | ['chunk-late-chinatown-1'] | [{'chunk_id': 'chunk-late-chinatown-1'}] | PASS |
-| rag-013 | ['chunk-brunch-downtown-1'] | [{'chunk_id': 'chunk-brunch-downtown-1'}] | PASS |
-| rag-014 | ['chunk-greek-brookline-1'] | [{'chunk_id': 'chunk-greek-brookline-1'}] | PASS |
-| rag-015 | ['chunk-icecream-1'] | [{'chunk_id': 'chunk-icecream-1'}] | PASS |
-| rag-016 | ['chunk-finedining-1', 'chunk-finedining-2'] | [{'chunk_id': 'chunk-finedining-1'}, {'chunk_id': 'chunk-finedining-2'}] | PASS |
-| rag-017 | ['chunk-vegan-cam-1'] | [{'chunk_id': 'chunk-vegan-cam-1'}] | PASS |
-| rag-018 | ['chunk-burgers-som-1'] | [{'chunk_id': 'chunk-burgers-som-1'}] | PASS |
-| rag-019 | ['chunk-dimsum-1'] | [{'chunk_id': 'chunk-dimsum-1'}] | PASS |
-| rag-020 | ['chunk-fenway-family-1'] | [{'chunk_id': 'chunk-fenway-family-1'}] | PASS |
-
-#### /rag/answer sample failures
-
-- No failures found.
-
 ## Derived /metrics Signals
 
 | Endpoint | p95 latency | Error rate | Total request count |
 |---|---:|---:|---:|
-| /extract | 0.050 | 0.000 | 60.000 |
-| /kg/query | 0.058 | 0.040 | 50.000 |
-| /rag/answer | 0.049 | 0.000 | 40.000 |
+| /extract | 0.048 | 0.000 | 150.000 |
+| /kg/query | 0.048 | 0.040 | 125.000 |
+| /rag/answer | 0.047 | 0.000 | 100.000 |

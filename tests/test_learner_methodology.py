@@ -7,9 +7,9 @@ enforces the structure via AST.
 
 import pytest
 
-from lib.ner_scorer import compute_micro_f1
-from lib.cypher_normalizer import normalize_cypher
-from lib.grounding_scorer import is_decline
+from lib import ner_scorer
+from lib import cypher_normalizer
+from lib import grounding_scorer
 
 
 def test_ner_scorer_handles_perfect_match():
@@ -25,7 +25,7 @@ def test_ner_scorer_handles_perfect_match():
         "doc3": [{"entity_text": "Ali", "entity_label": "PER"}],
     }
 
-    precision, recall, f1 = compute_micro_f1(predictions, gold)
+    precision, recall, f1 = ner_scorer.compute_micro_f1(predictions, gold)
 
     assert precision == pytest.approx(1.0)
     assert recall == pytest.approx(1.0)
@@ -37,17 +37,20 @@ def test_ner_scorer_handles_perfect_match():
         "doc3": [{"entity_text": "Sara", "entity_label": "PER"}],
     }
 
-    _, _, disjoint_f1 = compute_micro_f1(disjoint_predictions, gold)
+    _, _, disjoint_f1 = ner_scorer.compute_micro_f1(disjoint_predictions, gold)
     assert disjoint_f1 == pytest.approx(0.0)
 
 
 def test_cypher_normalizer_collapses_whitespace():
     raw = "match   (n)\n where   n.name = 'Ali'   return  n"
-    normalized = normalize_cypher(raw)
+    normalized = cypher_normalizer.normalize_cypher(raw)
 
     assert normalized == "MATCH (n) WHERE n.name = 'Ali' RETURN n"
 
 
 def test_grounding_scorer_excludes_declines():
-    assert is_decline({"answer": "I cannot answer this from the available sources."}) is True
-    assert is_decline({"answer": "Hello"}) is False
+    assert grounding_scorer.is_decline(
+        {"answer": "I cannot answer this from the available sources."}
+    ) is True
+
+    assert grounding_scorer.is_decline({"answer": "Hello"}) is False

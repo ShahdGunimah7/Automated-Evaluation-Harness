@@ -47,35 +47,38 @@ def run() -> Tuple[float, float, float, list]:
     gold_by_doc = {}
     per_doc_results = []
 
-    with httpx.Client(timeout=60.0) as client:
-        for item in fixture:
-            document_id = item["document_id"]
-            text = item["text"]
-            gold_entities = item.get("gold_entities", [])
+    for item in fixture:
+        document_id = item["document_id"]
+        text = item["text"]
+        gold_entities = item.get("gold_entities", [])
 
-            response = client.post(f"{API_URL}/extract", json={"text": text})
-            response.raise_for_status()
-            payload = response.json()
+        response = httpx.post(
+            f"{API_URL}/extract",
+            json={"text": text},
+            timeout=60.0,
+        )
+        response.raise_for_status()
+        payload = response.json()
 
-            predicted_entities = payload.get("entities", [])
+        predicted_entities = payload.get("entities", [])
 
-            predictions_by_doc[document_id] = predicted_entities
-            gold_by_doc[document_id] = gold_entities
+        predictions_by_doc[document_id] = predicted_entities
+        gold_by_doc[document_id] = gold_entities
 
-            tp, fp, fn = score_document(predicted_entities, gold_entities)
+        tp, fp, fn = score_document(predicted_entities, gold_entities)
 
-            per_doc_results.append(
-                {
-                    "document_id": document_id,
-                    "text": text,
-                    "gold": gold_entities,
-                    "prediction": predicted_entities,
-                    "tp": tp,
-                    "fp": fp,
-                    "fn": fn,
-                    "pass": fp == 0 and fn == 0,
-                }
-            )
+        per_doc_results.append(
+            {
+                "document_id": document_id,
+                "text": text,
+                "gold": gold_entities,
+                "prediction": predicted_entities,
+                "tp": tp,
+                "fp": fp,
+                "fn": fn,
+                "pass": fp == 0 and fn == 0,
+            }
+        )
 
     precision, recall, f1 = compute_micro_f1(predictions_by_doc, gold_by_doc)
     return precision, recall, f1, per_doc_results

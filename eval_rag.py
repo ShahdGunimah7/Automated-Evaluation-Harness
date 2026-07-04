@@ -47,49 +47,50 @@ def run() -> Tuple[float, list]:
     answered_count = 0
     per_question_results = []
 
-    with httpx.Client(timeout=60.0) as client:
-        for index, item in enumerate(fixture, start=1):
-            question_id = item.get("question_id", str(index))
-            question = item["question"]
-            k = item.get("k", 5)
+    for index, item in enumerate(fixture, start=1):
+        question_id = item.get("question_id", str(index))
+        question = item["question"]
+        k = item.get("k", 5)
 
-            response = client.post(
-                f"{API_URL}/rag/answer",
-                json={"question": question, "k": k},
-            )
-            response.raise_for_status()
-            payload = response.json()
+        response = httpx.post(
+            f"{API_URL}/rag/answer",
+            json={"question": question, "k": k},
+            timeout=60.0,
+        )
+        response.raise_for_status()
+        payload = response.json()
 
-            declined = is_decline(payload)
-            candidate_ids = [
-                retrieved.get("chunk_id")
-                for retrieved in payload.get("retrieved", [])
-                if retrieved.get("chunk_id") is not None
-            ]
+        declined = is_decline(payload)
+        candidate_ids = [
+            retrieved.get("chunk_id")
+            for retrieved in payload.get("retrieved", [])
+            if retrieved.get("chunk_id") is not None
+        ]
 
-            grounded = False
-            if not declined:
-                answered_count += 1
-                grounded = is_grounded(payload, candidate_ids)
+        grounded = False
 
-                if grounded:
-                    grounded_count += 1
+        if not declined:
+            answered_count += 1
+            grounded = is_grounded(payload, candidate_ids)
 
-            per_question_results.append(
-                {
-                    "question_id": question_id,
-                    "question": question,
-                    "k": k,
-                    "gold": item.get("gold_citation_chunk_ids", []),
-                    "prediction": payload.get("citations", []),
-                    "answer": payload.get("answer", ""),
-                    "retrieved": payload.get("retrieved", []),
-                    "candidate_ids": candidate_ids,
-                    "pass": grounded if not declined else None,
-                    "excluded": declined,
-                    "status_code": response.status_code,
-                }
-            )
+            if grounded:
+                grounded_count += 1
+
+        per_question_results.append(
+            {
+                "question_id": question_id,
+                "question": question,
+                "k": k,
+                "gold": item.get("gold_citation_chunk_ids", []),
+                "prediction": payload.get("citations", []),
+                "answer": payload.get("answer", ""),
+                "retrieved": payload.get("retrieved", []),
+                "candidate_ids": candidate_ids,
+                "pass": grounded if not declined else None,
+                "excluded": declined,
+                "status_code": response.status_code,
+            }
+        )
 
     grounding_rate = grounded_count / answered_count if answered_count else 0.0
     return grounding_rate, per_question_results

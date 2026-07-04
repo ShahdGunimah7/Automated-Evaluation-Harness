@@ -45,15 +45,27 @@ def run() -> Tuple[float, list]:
     supported = 0
     per_question_results = []
 
-    with httpx.Client(timeout=60.0) as client:
-        for index, item in enumerate(fixture, start=1):
-            question_id = item.get("question_id", str(index))
-            question = item["question"]
-            gold_cypher = item["gold_cypher"]
+    for index, item in enumerate(fixture, start=1):
+        question_id = item.get("question_id", str(index))
+        question = item["question"]
+        gold_cypher = item["gold_cypher"]
 
-            response = client.post(f"{API_URL}/kg/query", json={"question": question})
+        response = httpx.post(
+            f"{API_URL}/kg/query",
+            json={"question": question},
+            timeout=60.0,
+        )
 
-            if response.status_code == 422 and "UnsupportedQueryError" in response.text:
+        if response.status_code == 422:
+            detail = response.json().get("detail", {})
+            reason = ""
+
+            if isinstance(detail, dict):
+                reason = detail.get("reason", "")
+            else:
+                reason = str(detail)
+
+            if "UnsupportedQueryError" in reason:
                 per_question_results.append(
                     {
                         "question_id": question_id,
@@ -69,37 +81,37 @@ def run() -> Tuple[float, list]:
                 )
                 continue
 
-            if response.status_code >= 500:
-                predicted_cypher = f"HTTP {response.status_code}: {response.text}"
-                normalized_prediction = predicted_cypher
-                normalized_gold = normalize_cypher(gold_cypher)
-                exact_match = False
-            else:
-                response.raise_for_status()
-                payload = response.json()
-                predicted_cypher = payload.get("cypher", "")
-                normalized_prediction = normalize_cypher(predicted_cypher)
-                normalized_gold = normalize_cypher(gold_cypher)
-                exact_match = normalized_prediction == normalized_gold
+        if response.status_code >= 500:
+            predicted_cypher = f"HTTP {response.status_code}"
+            normalized_prediction = predicted_cypher
+            normalized_gold = normalize_cypher(gold_cypher)
+            exact_match = False
+        else:
+            response.raise_for_status()
+            payload = response.json()
+            predicted_cypher = payload.get("cypher", "")
+            normalized_prediction = normalize_cypher(predicted_cypher)
+            normalized_gold = normalize_cypher(gold_cypher)
+            exact_match = normalized_prediction == normalized_gold
 
-            supported += 1
+        supported += 1
 
-            if exact_match:
-                matched += 1
+        if exact_match:
+            matched += 1
 
-            per_question_results.append(
-                {
-                    "question_id": question_id,
-                    "question": question,
-                    "gold": gold_cypher,
-                    "prediction": predicted_cypher,
-                    "normalized_gold": normalized_gold,
-                    "normalized_prediction": normalized_prediction,
-                    "pass": exact_match,
-                    "excluded": False,
-                    "status_code": response.status_code,
-                }
-            )
+        per_question_results.append(
+            {
+                "question_id": question_id,
+                "question": question,
+                "gold": gold_cypher,
+                "prediction": predicted_cypher,
+                "normalized_gold": normalized_gold,
+                "normalized_prediction": normalized_prediction,
+                "pass": exact_match,
+                "excluded": False,
+                "status_code": response.status_code,
+            }
+        )
 
     exact_match_rate = matched / supported if supported else 0.0
     return exact_match_rate, per_question_results
