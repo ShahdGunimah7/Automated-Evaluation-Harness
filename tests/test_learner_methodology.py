@@ -27,9 +27,18 @@ def test_ner_scorer_handles_perfect_match():
 
     precision, recall, f1 = compute_micro_f1(predictions, gold)
 
-    assert precision == 1.0
-    assert recall == 1.0
-    assert f1 == 1.0
+    assert precision == pytest.approx(1.0)
+    assert recall == pytest.approx(1.0)
+    assert f1 == pytest.approx(1.0)
+
+    disjoint_predictions = {
+        "doc1": [{"entity_text": "Microsoft", "entity_label": "ORG"}],
+        "doc2": [{"entity_text": "Paris", "entity_label": "LOC"}],
+        "doc3": [{"entity_text": "Sara", "entity_label": "PER"}],
+    }
+
+    _, _, disjoint_f1 = compute_micro_f1(disjoint_predictions, gold)
+    assert disjoint_f1 == pytest.approx(0.0)
 
 
 def test_cypher_normalizer_collapses_whitespace():

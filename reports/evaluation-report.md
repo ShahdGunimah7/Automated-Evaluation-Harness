@@ -85,7 +85,7 @@ Methodology Rule.
 
 ## Per-Endpoint Detail
 
-### NER per-document table
+### /extract per-question table
 
 Precision: 1.000  
 Recall: 1.000  
@@ -124,11 +124,11 @@ F1: 1.000
 | doc-029 | [{'entity_text': 'Disney', 'entity_label': 'ORG'}, {'entity_text': 'Orlando', 'entity_label': 'LOC'}] | [{'entity_text': 'Disney', 'entity_label': 'ORG'}, {'entity_text': 'Orlando', 'entity_label': 'LOC'}] | PASS |
 | doc-030 | [{'entity_text': 'Naomi Foster', 'entity_label': 'PER'}, {'entity_text': 'Stanford', 'entity_label': 'ORG'}, {'entity_text': 'Berkeley', 'entity_label': 'ORG'}] | [{'entity_text': 'Naomi Foster', 'entity_label': 'PER'}, {'entity_text': 'Stanford', 'entity_label': 'ORG'}, {'entity_text': 'Berkeley', 'entity_label': 'ORG'}] | PASS |
 
-#### NER sample failures
+#### /extract sample failures
 
 - No failures found.
 
-### NL→Cypher per-question table
+### /kg/query per-question table
 
 Exact-match accuracy: 1.000
 
@@ -160,11 +160,11 @@ Exact-match accuracy: 1.000
 | kg-024 | MATCH (c:Chef {name: 'Maria Garcia'})-[:CHEF_AT]->(r:Restaurant) RETURN r.name | MATCH (c:Chef {name: 'Maria Garcia'})-[:CHEF_AT]->(r:Restaurant) RETURN r.name | PASS |
 | kg-025 | MATCH (r:Restaurant) WHERE r.opened_year >= 2025 RETURN r.name | UnsupportedQueryError | EXCLUDED |
 
-#### NL→Cypher sample failures
+#### /kg/query sample failures
 
 - No failures found.
 
-### RAG per-question table
+### /rag/answer per-question table
 
 Grounding rate: 1.000
 
@@ -191,7 +191,7 @@ Grounding rate: 1.000
 | rag-019 | ['chunk-dimsum-1'] | [{'chunk_id': 'chunk-dimsum-1'}] | PASS |
 | rag-020 | ['chunk-fenway-family-1'] | [{'chunk_id': 'chunk-fenway-family-1'}] | PASS |
 
-#### RAG sample failures
+#### /rag/answer sample failures
 
 - No failures found.
 
@@ -199,6 +199,6 @@ Grounding rate: 1.000
 
 | Endpoint | p95 latency | Error rate | Total request count |
 |---|---:|---:|---:|
-| /extract | 0.075 | 0.000 | 30.000 |
-| /kg/query | 0.050 | 0.040 | 25.000 |
-| /rag/answer | 0.049 | 0.000 | 20.000 |
+| /extract | 0.050 | 0.000 | 60.000 |
+| /kg/query | 0.058 | 0.040 | 50.000 |
+| /rag/answer | 0.049 | 0.000 | 40.000 |

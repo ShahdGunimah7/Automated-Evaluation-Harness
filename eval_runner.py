@@ -104,7 +104,7 @@ def assemble_report(ner_result, kg_result, rag_result, metrics_signals) -> str:
 
 ## Per-Endpoint Detail
 
-### NER per-document table
+### /extract per-question table
 
 Precision: {_fmt_number(ner_precision)}  
 Recall: {_fmt_number(ner_recall)}  
@@ -112,27 +112,27 @@ F1: {_fmt_number(ner_f1)}
 
 {_detail_table(ner_rows, "document_id")}
 
-#### NER sample failures
+#### /extract sample failures
 
 {_sample_failures(ner_rows, "document_id")}
 
-### NL→Cypher per-question table
+### /kg/query per-question table
 
 Exact-match accuracy: {_fmt_number(kg_em)}
 
 {_detail_table(kg_rows, "question_id")}
 
-#### NL→Cypher sample failures
+#### /kg/query sample failures
 
 {_sample_failures(kg_rows, "question_id")}
 
-### RAG per-question table
+### /rag/answer per-question table
 
 Grounding rate: {_fmt_number(rag_grounding_rate)}
 
 {_detail_table(rag_rows, "question_id")}
 
-#### RAG sample failures
+#### /rag/answer sample failures
 
 {_sample_failures(rag_rows, "question_id")}
 
@@ -184,7 +184,6 @@ def main(argv=None) -> int:
     )
 
     output_dir = os.path.dirname(args.output)
-
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)
 
