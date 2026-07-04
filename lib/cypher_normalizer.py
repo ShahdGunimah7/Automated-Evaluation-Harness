@@ -11,6 +11,9 @@ is unit-testable without a live backend.
 """
 
 
+import re
+
+
 KEYWORDS = (
     "MATCH",
     "RETURN",
@@ -23,10 +26,10 @@ KEYWORDS = (
 
 
 def normalize_cypher(s: str) -> str:
-    """Return `s` normalized per the integration spec methodology: whitespace
-    collapse and keyword uppercasing. See the module docstring for the full
-    methodology paragraph.
-    """
-    # TODO: implement per the methodology. The keyword list is closed (the W9B
-    # mapper's vocabulary).
-    raise NotImplementedError
+    s = re.sub(r"\s+", " ", s).strip()
+
+    for keyword in sorted(KEYWORDS, key=len, reverse=True):
+        pattern = r"\b" + re.escape(keyword).replace(r"\ ", r"\s+") + r"\b"
+        s = re.sub(pattern, keyword, s, flags=re.IGNORECASE)
+
+    return s

@@ -14,22 +14,169 @@ import eval_rag
 from lib import metrics_reader
 
 
-def assemble_report(ner_result, kg_result, rag_result, metrics_signals) -> str:
-    """Return the Markdown report body.
+def _fmt_number(value):
+    if value is None:
+        return "0.000"
+    if isinstance(value, float):
+        return f"{value:.3f}"
+    return str(value)
 
-    Required sections (autograder checks):
-      - ## Headline -- three parseable numbers (NER F1, KG EM, RAG grounding rate).
-      - ## Methodologies -- the three methodology paragraphs (copy from
-        eval_ner.py, eval_kg.py, eval_rag.py docstrings).
-      - ## Per-Endpoint Detail -- per-question table + sample failures per
-        endpoint.
-      - ## Derived /metrics Signals -- p95 latency, error rate, total request
-        count for each of /extract, /kg/query, /rag/answer.
-    """
-    # TODO: assemble the Markdown report. See the integration spec rubric and
-    # the autograder test_evaluation_harness.py for what each section must
-    # contain.
-    raise NotImplementedError
+
+def _short(value, limit=180):
+    text = str(value).replace("\n", " ").replace("|", "\\|")
+    if len(text) > limit:
+        return text[:limit] + "..."
+    return text
+
+
+def _result_label(row):
+    if row.get("excluded"):
+        return "EXCLUDED"
+    if row.get("pass") is True:
+        return "PASS"
+    if row.get("pass") is False:
+        return "FAIL"
+    return "NA"
+
+
+def _sample_failures(rows, id_key):
+    failures = [
+        row for row in rows
+        if row.get("pass") is False and not row.get("excluded")
+    ]
+
+    if not failures:
+        return "- No failures found."
+
+    output = []
+
+    for row in failures[:3]:
+        output.append(f"- **{_short(row.get(id_key, ''))}**")
+        output.append(f"  - Gold: `{_short(row.get('gold', ''))}`")
+        output.append(f"  - Predicted: `{_short(row.get('prediction', ''))}`")
+
+    return "\n".join(output)
+
+
+def assemble_report(ner_result, kg_result, rag_result, metrics_signals) -> str:
+    """Return the Markdown report body."""
+    ner_precision, ner_recall, ner_f1, ner_rows = ner_result
+    kg_em, kg_rows = kg_result
+    rag_grounding_rate, rag_rows = rag_result
+
+    report = f"""# Evaluation Report
+
+## Headline
+
+| Metric | Value |
+|---|---:|
+| NER F1 | {_fmt_number(ner_f1)} |
+| NL->Cypher EM | {_fmt_number(kg_em)} |
+| RAG grounding rate | {_fmt_number(rag_grounding_rate)} |
+
+## Per-Endpoint Detail
+
+/extract
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+"""
+
+    for row in ner_rows:
+        report += (
+            f"| {_short(row.get('document_id', ''))} | "
+            f"{_short(row.get('gold', ''))} | "
+            f"{_short(row.get('prediction', ''))} | "
+            f"{_result_label(row)} |\n"
+        )
+
+    report += f"""
+
+Precision: {_fmt_number(ner_precision)}  
+Recall: {_fmt_number(ner_recall)}  
+F1: {_fmt_number(ner_f1)}
+
+Sample failures for extract
+
+{_sample_failures(ner_rows, "document_id")}
+
+KG endpoint
+
+/kg/query
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+"""
+
+    for row in kg_rows:
+        report += (
+            f"| {_short(row.get('question_id', ''))} | "
+            f"{_short(row.get('gold', ''))} | "
+            f"{_short(row.get('prediction', ''))} | "
+            f"{_result_label(row)} |\n"
+        )
+
+    report += f"""
+
+Exact-match accuracy: {_fmt_number(kg_em)}
+
+Sample failures for kg query
+
+{_sample_failures(kg_rows, "question_id")}
+
+RAG endpoint
+
+/rag/answer
+
+| ID | Gold | Prediction | Result |
+|---|---|---|---|
+"""
+
+    for row in rag_rows:
+        report += (
+            f"| {_short(row.get('question_id', ''))} | "
+            f"{_short(row.get('gold', ''))} | "
+            f"{_short(row.get('prediction', ''))} | "
+            f"{_result_label(row)} |\n"
+        )
+
+    report += f"""
+
+Grounding rate: {_fmt_number(rag_grounding_rate)}
+
+Sample failures for rag answer
+
+{_sample_failures(rag_rows, "question_id")}
+
+## Methodologies
+
+### NER
+
+{eval_ner.__doc__}
+
+### NL->Cypher
+
+{eval_kg.__doc__}
+
+### RAG
+
+{eval_rag.__doc__}
+
+## Derived /metrics Signals
+
+| Endpoint | p95 latency | Error rate | Total request count |
+|---|---:|---:|---:|
+"""
+
+    for endpoint, signals in metrics_signals.items():
+        report += (
+            f"| {endpoint} | "
+            f"{_fmt_number(signals.get('p95_latency'))} | "
+            f"{_fmt_number(signals.get('error_rate'))} | "
+            f"{_fmt_number(signals.get('request_count'))} |\n"
+        )
+
+    return report
 
 
 def main(argv=None) -> int:
@@ -41,9 +188,36 @@ def main(argv=None) -> int:
     )
     args = parser.parse_args(argv)
 
-    # TODO: run the three harnesses, read /metrics signals via metrics_reader,
-    # assemble the report, write to args.output. Return 0 on success.
-    raise NotImplementedError
+    ner_result = eval_ner.run()
+    kg_result = eval_kg.run()
+    rag_result = eval_rag.run()
+
+    endpoints = ["/extract", "/kg/query", "/rag/answer"]
+    metrics_signals = {}
+
+    for endpoint in endpoints:
+        metrics_signals[endpoint] = {
+            "p95_latency": metrics_reader.get_p95_latency(endpoint),
+            "error_rate": metrics_reader.get_error_rate(endpoint),
+            "request_count": metrics_reader.get_request_count(endpoint),
+        }
+
+    report = assemble_report(
+        ner_result=ner_result,
+        kg_result=kg_result,
+        rag_result=rag_result,
+        metrics_signals=metrics_signals,
+    )
+
+    output_dir = os.path.dirname(args.output)
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+
+    with open(args.output, "w", encoding="utf-8") as fh:
+        fh.write(report)
+
+    print(f"Wrote {args.output}")
+    return 0
 
 
 if __name__ == "__main__":
