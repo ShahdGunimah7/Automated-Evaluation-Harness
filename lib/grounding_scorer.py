@@ -18,19 +18,18 @@ DECLINE_STRING = "I cannot answer this from the available sources."
 
 
 def is_decline(response: dict) -> bool:
-    """Return True iff `response.answer` is exactly the canonical decline string.
-
-    Case-sensitive, punctuation-sensitive, exact-match.
-    """
-    # TODO: implement per the methodology.
-    raise NotImplementedError
+    return response.get("answer") == DECLINE_STRING
 
 
 def is_grounded(response: dict, candidate_ids: Iterable[str]) -> bool:
-    """Return True iff the response satisfies the two grounding conditions.
+    candidate_set = set(candidate_ids)
+    citations = response.get("citations", [])
 
-    (a) response.citations has length >= 1.
-    (b) every chunk_id in response.citations is in candidate_ids.
-    """
-    # TODO: implement per the methodology.
-    raise NotImplementedError
+    if len(citations) < 1:
+        return False
+
+    for citation in citations:
+        if citation.get("chunk_id") not in candidate_set:
+            return False
+
+    return True
